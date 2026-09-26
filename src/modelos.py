@@ -12,7 +12,7 @@ from sklearn.metrics import accuracy_score
 
 def entrenar_y_evaluar(X,Y):
     """
-    Divide los datos, entrena un modelo Random Forest y calcula su precisión.
+    Divido los datos, entreno un modelo Random Forest y calculo su precisión.
     """
     X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=42)
 
