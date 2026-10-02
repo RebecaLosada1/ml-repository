@@ -11,6 +11,8 @@ from sklearn.ensemble import RandomForestClassifier
 #accuracy_score es para poder evaluar el modelo, cuantas predicciones fueron correctas en probabilidad
 from sklearn.metrics import accuracy_score 
 
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler    
 
 def predecir_pasajero(modelo, datos_pasajero, columnas):
     """
@@ -41,7 +43,7 @@ def obtener_importancia_caracteristicas(modelo, nombres_columnas):
     importancias = pd.Series(modelo.feature_importances_,index=nombres_columnas)
     return importancias.sort_values(ascending = False)
 
-def entrenar_y_evaluar(X,Y):
+def entrenar_y_evaluar_rf(X,Y):
     """
     Divido los datos, entreno un modelo Random Forest y calculo su precisión.
     """
@@ -55,3 +57,28 @@ def entrenar_y_evaluar(X,Y):
     predicciones = modelo.predict(X_test)
     precision = accuracy_score(y_test, predicciones)
     return modelo, precision
+
+
+def entrenar_logistic_regresssion(X,y):
+    """
+    Escala las variables y entrena un modelo de Regresión Logística.
+    Devuelve el modelo entrenado, el escalador y la precisión en el test.
+    """
+    #1.dividir en entrenamiento y prueba
+    X_train, X_test, y_train, y_test = train_test_split( X, y, test_size = 0.2, random_state=42)
+
+    #2.escalar las características (standard scaler)
+    #transforma cada variable a una distribución normal
+    escalador = StandardScaler()
+    X_train_scaled = escalador.fit_transform(X_train)
+    X_test_scaled = escalador.transform(X_test)
+
+    #3.instanciar y entrenar la regresión logística
+    modelo_lr = LogisticRegression(random_state = 42)
+    modelo_lr.fit(X_train_scaled, y_train)
+
+    #4.predecir y calcular la precision
+    predicciones = modelo_lr.predict(X_test_scaled)
+    precision = accuracy_score(y_test, predicciones)
+
+    return modelo_lr, escalador, precision
