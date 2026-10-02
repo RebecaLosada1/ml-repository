@@ -7,3 +7,7 @@ __pycache__/
 
 #Archivos de configuración local de VS Code
 .vscode/
+
+.Rhistory
+.RData
+.Rproj.user/
