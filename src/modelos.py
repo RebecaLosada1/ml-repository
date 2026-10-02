@@ -19,16 +19,16 @@ def predecir_pasajero(modelo, datos_pasajero, columnas):
     Recibe un diccionario con los datos de un pasajero nuevo,
     lo convierte al formato del modelo y devuelve la predicción.
     """
-    # 1. Convertir el diccionario a un DataFrame de Pandas
+    #Convertir el diccionario a un DataFrame de Pandas
     df_pasajero = pd.DataFrame([datos_pasajero])
 
-    # 2. Asegurar que las columnas mantengan exactamente el mismo orden que en X
+    #Asegurar que las columnas mantengan exactamente el mismo orden que en X
     df_pasajero = df_pasajero[columnas]
 
-    # 3. Predecir la clase (1: Sobrevivió, 0: No sobrevivió)
+    #Predecir la clase (1: Sobrevivió, 0: No sobrevivió)
     prediccion = modelo.predict(df_pasajero)[0]
 
-    # 4. Calcular la probabilidad porcentual
+    #Calcular la probabilidad porcentual
     probabilidades = modelo.predict_proba(df_pasajero)[0]
     prob_supervivencia = probabilidades[1]*100
 
