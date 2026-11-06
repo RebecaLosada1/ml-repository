@@ -64,16 +64,16 @@ def entrenar_logistic_regresssion(X,y):
     Escala las variables y entrena un modelo de Regresión Logística.
     Devuelve el modelo entrenado, el escalador y la precisión en el test.
     """
-    #1.dividir en entrenamiento y prueba
+    #dividir en entrenamiento y prueba
     X_train, X_test, y_train, y_test = train_test_split( X, y, test_size = 0.2, random_state=42)
 
-    #2.escalar las características (standard scaler)
+    #escalar las características (standard scaler)
     #transforma cada variable a una distribución normal
     escalador = StandardScaler()
     X_train_scaled = escalador.fit_transform(X_train)
     X_test_scaled = escalador.transform(X_test)
 
-    #3.instanciar y entrenar la regresión logística
+    #instanciar y entrenar la regresión logística
     modelo_lr = LogisticRegression(random_state = 42)
     modelo_lr.fit(X_train_scaled, y_train)
 
